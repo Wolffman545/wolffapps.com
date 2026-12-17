@@ -106,6 +106,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .trades { display: flex; flex-wrap: wrap; gap: 10px; }
 .trades li { font: 500 clamp(17px, 1.6vw, 20px)/1 var(--f-display); padding: 13px 18px; border: 1px solid var(--dark-line); border-radius: 999px; color: var(--on-dark); }
 .trades li:nth-child(3n+1) { border-color: color-mix(in srgb, var(--accent) 60%, var(--dark-line)); }
+.trades li.trade-any { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 75%, transparent); color: var(--accent); }
 .who-note { color: var(--on-dark-muted); max-width: 60ch; font-size: 16px; }
 
 /* Sections */

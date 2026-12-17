@@ -489,7 +489,7 @@
       "id": "what_we_do",
       "label": "What we do",
       "desc": "What WolffApps does, services offered, types of businesses served.",
-      "text": "WolffApps builds fast, mobile-first websites for local service businesses, plus simple AI helpers that answer missed calls and website questions. We also build simple custom apps for small businesses.",
+      "text": "WolffApps builds fast, mobile-first websites for local businesses: trades and contractors, pool service, landscaping, auto repair, salons and spas, restaurants, and any other local business whose customers find them on their phones. We also build simple AI helpers that answer missed calls and website questions, and simple custom apps.",
       "chips": ["pricing_overview", "free_mockup", "ai_overview"],
       "keywords": { "what do you do": 8, "wolffapps": 4, "what is wolffapps": 8, "tell me about wolffapps": 8, "what do you offer": 8, "what services": 7, "services": 3, "web design": 5, "website design": 5, "build websites": 5, "make websites": 5, "need a website": 4, "need a site": 4, "website": 1, "websites": 1, "who do you work with": 6, "what kind of business": 6, "industries": 6, "do you work with": 4, "plumber": 4, "plumbers": 4, "landscaping": 4, "landscaper": 4, "salon": 4, "salons": 4, "barber": 4, "restaurant": 4, "restaurants": 4, "pool": 4, "contractor": 4, "contractors": 4, "auto repair": 4, "mechanic": 4, "trades": 4, "electrician": 4, "hvac": 4, "roofer": 4, "cleaning": 3 }
     },
