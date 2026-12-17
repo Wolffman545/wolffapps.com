@@ -58,6 +58,7 @@
         category: group.category,
         id: group.id,
         nonLatinScript: !!group.nonLatinScript,
+        afterAmounts: !!group.afterAmounts,
         res: group.patterns.map(function (p) { return new RegExp(p, 'iu'); })
       };
     });
@@ -77,9 +78,10 @@
       });
 
     function forcedCheck(raw) {
-      var low = lowerText(raw);
-      for (var g = 0; g < forced.length; g++) {
-        var grp = forced[g];
+      var low = lowerText(raw), g, grp;
+      for (g = 0; g < forced.length; g++) {
+        grp = forced[g];
+        if (grp.afterAmounts) continue;
         if (grp.nonLatinScript && NON_LATIN_LETTER.test(raw)) return { id: grp.id, reason: grp.category };
         for (var r = 0; r < grp.res.length; r++) {
           if (grp.res[r].test(low)) return { id: grp.id, reason: grp.category };
@@ -90,6 +92,15 @@
       while ((m = re.exec(low))) {
         var n = parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1000 : 1);
         if (published.indexOf(n) < 0) return { id: 'fallback', reason: 'custom_price' };
+      }
+      // Groups marked afterAmounts (non-fallback answers such as location_international) only win
+      // when no risky group and no custom price matched.
+      for (g = 0; g < forced.length; g++) {
+        grp = forced[g];
+        if (!grp.afterAmounts) continue;
+        for (var r2 = 0; r2 < grp.res.length; r2++) {
+          if (grp.res[r2].test(low)) return { id: grp.id, reason: grp.category };
+        }
       }
       return null;
     }

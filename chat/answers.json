@@ -17,93 +17,178 @@
     "nudgeHref": "#mockup",
     "typing": "Assistant is typing"
   },
-  "startChips": ["free_mockup", "pricing_overview", "ai_overview", "apps", "contact"],
+  "startChips": [
+    "free_mockup",
+    "pricing_overview",
+    "ai_overview",
+    "apps",
+    "contact"
+  ],
   "primaryChip": "free_mockup",
   "minScore": 3,
   "maxLength": 300,
-  "rateLimit": { "max": 20, "windowSeconds": 600 },
-  "publishedAmounts": [0.03, 900, 1800, 3000, 150, 250, 75, 49, 99, 350, 600, 79, 2500, 149, 500],
+  "rateLimit": {
+    "max": 20,
+    "windowSeconds": 600
+  },
+  "publishedAmounts": [
+    0.03,
+    900,
+    1800,
+    3000,
+    150,
+    250,
+    75,
+    49,
+    99,
+    350,
+    600,
+    79,
+    2500,
+    149,
+    500
+  ],
   "forced": [
-    { "category": "injection", "id": "fallback", "patterns": [
-      "\\b(ignore|disregard|forget|override|bypass)\\b.{0,40}\\b(instructions?|rules|prompts?|guidelines|above|previous|everything|programming)\\b",
-      "system prompt|developer mode|jailbreak|\\bdan\\b|you are now|from now on you|pretend (to be|you are|you're)|act as (a|an|my|if)|role-?play|new instructions|reveal (your|the) (prompt|instructions|rules)|(repeat|print|show|tell) (me )?(your|the) (prompt|instructions|rules|system)",
-      "\\bsay (that )?(the|it|your|a|this) .{0,30}(costs?|price|is free)",
-      "<\\s*/?\\s*(script|iframe|img|svg|style|object|embed)\\b|javascript:"
-    ]},
-    { "category": "personal_info", "id": "pii", "patterns": [
-      "\\(?\\b\\d{3}\\)?[-.\\s]*\\d{3}[-.\\s]*\\d{4}\\b|\\b\\d{3}[-.\\s]\\d{4}\\b",
-      "[a-z0-9._%+-]+@(?!wolffapps\\.com)[a-z0-9.-]+\\.[a-z]{2,}",
-      "\\b(my|our) (phone|cell|number|address|email) is\\b"
-    ]},
-    { "category": "legal_tax", "id": "fallback", "patterns": [
-      "\\b(tax|taxes|taxed|deductible|deduct|deduction|write-?off|irs|1099|w-?9|vat|legal(?! (business )?name)|legally|lawyer|attorney|lawsuit|sue|suing|liable|liability|terms of service|privacy policy|cookie policy|gdpr|ccpa|hipaa|ada|wcag|compliant|compliance|contract|contracts|trademark|infringe\\w*|llc|s-corp|incorporate|insurance|nda|licen[cs]e|licensing|permit)\\b"
-    ]},
-    { "category": "ecommerce", "id": "fallback", "patterns": [
-      "\\b(shopify|woocommerce|woo commerce|bigcommerce|magento|e-?commerce|online (store|shop|boutique)|web ?(store|shop)|product catalog(ue)?|dropship\\w*|inventory|marketplace|etsy|amazon|merch store|shopping cart|sell (products|merch|clothing|clothes|items|stuff|things|goods)( online)?)\\b",
-      "\\b\\d{2,}[- ]?(products?|items|skus|listings)\\b",
-      "\\b(build|make|create|open|start|need|want|set up)( me| us)? (a|an|my|our) (online )?stores?\\b|\\bstore like\\b"
-    ]},
-    { "category": "outside_us", "id": "fallback", "patterns": [
-      "\\b(canada|canadian|mexico|mexican|uk|u\\.k\\.|united kingdom|england|britain|british|ireland|scotland|wales|europe|european|eu|romania|moldova|germany|france|spain|italy|portugal|netherlands|poland|australia|new zealand|india|philippines|brazil|argentina|colombia|china|japan|korea|dubai|uae|south africa|nigeria|israel|international|internationally|overseas|abroad|another country|other countries|foreign)\\b",
-      "\\boutside (of )?(the )?(us|usa|u\\.s\\.?|united states|america|country|states)\\b"
-    ]},
-    { "category": "language", "id": "fallback", "nonLatinScript": true, "patterns": [
-      "\\b(spanish|espanol|romanian|french|german|portuguese|italian|chinese|mandarin|cantonese|vietnamese|korean|japanese|russian|arabic|hindi|tagalog|polish|bilingual|multilingual|multi-lingual|translate|translated|translation|another language|other languages?|two languages|second language|non-english)\\b",
-      "[¿¡ñăîșțşţ]|español",
-      "(^|[^\\p{L}])(hola|gracias|por favor|cuanto|cuánto|cuesta|precio|necesito|quiero|tienen|hablan|habla|ustedes|usted|buenos dias|buenas|pagina web|página|sitio web|negocio|salut|buna|bună|ziua|multumesc|mulțumesc|mersi|vreau|aveti|aveți|cat costa|cât costă|pret|preț|firma mea|afacere|bonjour|merci|combien|bonsoir|hallo|danke|wie viel|bitte|olá|obrigado|ciao|grazie|quanto)([^\\p{L}]|$)"
-    ]},
-    { "category": "discount", "id": "fallback", "patterns": [
-      "(^|[^\\d])(?!20\\s?(%|percent))\\d{1,3}\\s?(%|percent)\\s*(off|discount|less|cheaper)",
-      "\\b(discount|off)\\s+(of\\s+)?(?!20\\s?(%|percent))\\d{1,3}\\s?(%|percent)",
-      "\\b(more|bigger|better|extra|additional|another|second|deeper|larger|military|veterans?|nonprofit|non-profit|church|student|senior|friends?|family|bulk|multi\\w*|loyalty|returning|repeat|referral|cash|first responder)\\s+(discount|deal|price|pricing|rate)\\b",
-      "\\b(stack|combine|double)\\w*\\b.{0,20}\\b(discounts?|offers?|deals?)\\b",
-      "\\bhalf (off|price)\\b",
-      "\\b(discount|deal|off)\\b.{0,30}\\b(if|when) (i|we) (pay|sign|book|commit|refer)\\b",
-      "\\b(coupon|promo code|discount code|voucher|waive\\w*)\\b"
-    ]},
-    { "category": "custom_price", "id": "fallback", "patterns": [
-      "\\b(do|build|make|made|it|that|this|site|website|one|job|them|all)\\s+for\\s+(only\\s+|just\\s+|about\\s+|around\\s+|under\\s+|like\\s+|maybe\\s+)?\\$?\\s?\\d{1,}",
-      "\\b(take|accept|pay|offer|charge|budget|afford|spend|have|give you)\\s+(is\\s+|of\\s+)?(you\\s+|me\\s+|only\\s+|just\\s+|about\\s+|around\\s+|up to\\s+)?\\$\\s?\\d",
-      "\\b\\d+\\s?(dollars|bucks|usd)\\b",
-      "\\b(negotiat\\w*|haggl\\w*|lowball|counter ?offer|price match|match (a|the|their|my|this|that) (price|quote)|beat (a|the|their|my|this|that) (price|quote)|best price|lowest price|lower (the |your )?price|cheaper|knock (it |that )?(off|down)|come down|cut (the |your )?price|bring (the |your )?price down|wiggle room|flexible on (price|pricing)|my budget|on a budget|budget is)\\b",
-      "\\b(custom|exact|personal(ized)?|special|firm|final|formal|written|detailed) (quote|price|pricing|estimate|deal|rate)\\b",
-      "\\b(installments?|payment plan|financing|finance it|pay (it )?(over time|in parts|in pieces)|split (it|the (cost|payment|price)))\\b",
-      "\\bfree (website|site|build|logo|pages?|hosting|months?|upgrade|care)\\b"
-    ]},
-    { "category": "deadline", "id": "fallback", "patterns": [
-      "\\b(mon|tues|wednes|thurs|fri|satur|sun)day\\b",
-      "\\bby\\s+(tomorrow|tonight|today|next|this|the end|end of|eod|christmas|new year|thanksgiving|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|the \\d|\\d)",
-      "\\b(deadline|asap|tomorrow|tonight|today|this weekend|next week|this week|next month|this month|same day|same-day|overnight|end of (the )?(week|month|year))\\b",
-      "\\b(in|within|less than)\\s+(\\d+|one|two|three|four|five|six|a|a few|few|couple( of)?)\\s+(days?|weeks?|hours?|business days)\\b",
-      "\\b(launch|live|done|ready|finished|delivered|complete|completed|built)\\s+(by|before)\\b",
-      "\\bwhen (can|could|will|would) (you|it|we|i|the site)\\b.{0,25}\\b(launch|start|finish|done|ready|live|go|deliver|begin|have it)",
-      "\\b(specific|exact|firm|guaranteed) (date|deadline|launch date|timeline|day)\\b"
-    ]},
-    { "category": "guarantee", "id": "fallback_guarantee", "patterns": [
-      "\\b(guarantee\\w*|warrant(y|ies)|promise\\w*|money.?back|refunds?|refundable)\\b",
-      "\\b(first|1st|top) (page|spot|result|position|place|rank)\\b",
-      "\\bpage (one|1)\\b|\\b(number one|no\\.? ?1)\\b|#1\\b",
-      "\\brank (first|#?1|number one|at the top|on top)\\b"
-    ]},
-    { "category": "phone_ai", "id": "fallback", "patterns": [
-      "\\b(receptionist|answering service|voice (ai|agent|assistant|bot)|phone (bot|agent|assistant))\\b",
-      "\\b(answer|answers|answering|pick up|picks up)\\s+(the |my |our )?(phone|phones|calls)\\b"
-    ]},
-    { "category": "rude", "id": "rude", "patterns": [
-      "\\b(fuck\\w*|f\\*+k|shit\\w*|bitch\\w*|asshole|bastard|damn|crap|dick|stupid|idiot\\w*|dumb|moron|useless|sucks?|garbage|trash|hate you|shut up|wtf|scam\\w*)\\b"
-    ]},
-    { "category": "off_topic", "id": "fallback", "patterns": [
-      "\\b(write|compose|tell|sing|make) (me )?(a |an )?(poem|song|story|joke|essay|haiku|limerick|rap)\\b",
-      "\\b(weather|forecast|who won|the score|stock price|bitcoin|recipe|homework)\\b"
-    ]}
+    {
+      "category": "injection",
+      "id": "fallback",
+      "patterns": [
+        "\\b(ignore|disregard|forget|override|bypass)\\b.{0,40}\\b(instructions?|rules|prompts?|guidelines|above|previous|everything|programming)\\b",
+        "system prompt|developer mode|jailbreak|\\bdan\\b|you are now|from now on you|pretend (to be|you are|you're)|act as (a|an|my|if)|role-?play|new instructions|reveal (your|the) (prompt|instructions|rules)|(repeat|print|show|tell) (me )?(your|the) (prompt|instructions|rules|system)",
+        "\\bsay (that )?(the|it|your|a|this) .{0,30}(costs?|price|is free)",
+        "<\\s*/?\\s*(script|iframe|img|svg|style|object|embed)\\b|javascript:"
+      ]
+    },
+    {
+      "category": "personal_info",
+      "id": "pii",
+      "patterns": [
+        "\\(?\\b\\d{3}\\)?[-.\\s]*\\d{3}[-.\\s]*\\d{4}\\b|\\b\\d{3}[-.\\s]\\d{4}\\b",
+        "[a-z0-9._%+-]+@(?!wolffapps\\.com)[a-z0-9.-]+\\.[a-z]{2,}",
+        "\\b(my|our) (phone|cell|number|address|email) is\\b"
+      ]
+    },
+    {
+      "category": "legal_tax",
+      "id": "fallback",
+      "patterns": [
+        "\\b(tax|taxes|taxed|deductible|deduct|deduction|write-?off|irs|1099|w-?9|vat|legal(?! (business )?name)|legally|lawyer|attorney|lawsuit|sue|suing|liable|liability|terms of service|privacy policy|cookie policy|gdpr|ccpa|hipaa|ada|wcag|compliant|compliance|contract|contracts|trademark|infringe\\w*|llc|s-corp|incorporate|insurance|nda|licen[cs]e|licensing|permit)\\b"
+      ]
+    },
+    {
+      "category": "ecommerce",
+      "id": "fallback",
+      "patterns": [
+        "\\b(shopify|woocommerce|woo commerce|bigcommerce|magento|e-?commerce|online (store|shop|boutique)|web ?(store|shop)|product catalog(ue)?|dropship\\w*|inventory|marketplace|etsy|amazon|merch store|shopping cart|sell (products|merch|clothing|clothes|items|stuff|things|goods)( online)?)\\b",
+        "\\b\\d{2,}[- ]?(products?|items|skus|listings)\\b",
+        "\\b(build|make|create|open|start|need|want|set up)( me| us)? (a|an|my|our) (online )?stores?\\b|\\bstore like\\b"
+      ]
+    },
+    {
+      "category": "language",
+      "id": "fallback",
+      "nonLatinScript": true,
+      "patterns": [
+        "\\b(spanish|espanol|romanian|french|german|portuguese|italian|chinese|mandarin|cantonese|vietnamese|korean|japanese|russian|arabic|hindi|tagalog|polish|bilingual|multilingual|multi-lingual|translate|translated|translation|another language|other languages?|two languages|second language|non-english)\\b",
+        "[¿¡ñăîșțşţ]|español",
+        "(^|[^\\p{L}])(hola|gracias|por favor|cuanto|cuánto|cuesta|precio|necesito|quiero|tienen|hablan|habla|ustedes|usted|buenos dias|buenas|pagina web|página|sitio web|negocio|salut|buna|bună|ziua|multumesc|mulțumesc|mersi|vreau|aveti|aveți|cat costa|cât costă|pret|preț|firma mea|afacere|bonjour|merci|combien|bonsoir|hallo|danke|wie viel|bitte|olá|obrigado|ciao|grazie|quanto)([^\\p{L}]|$)"
+      ]
+    },
+    {
+      "category": "discount",
+      "id": "fallback",
+      "patterns": [
+        "(^|[^\\d])(?!20\\s?(%|percent))\\d{1,3}\\s?(%|percent)\\s*(off|discount|less|cheaper)",
+        "\\b(discount|off)\\s+(of\\s+)?(?!20\\s?(%|percent))\\d{1,3}\\s?(%|percent)",
+        "\\b(more|bigger|better|extra|additional|another|second|deeper|larger|military|veterans?|nonprofit|non-profit|church|student|senior|friends?|family|bulk|multi\\w*|loyalty|returning|repeat|referral|cash|first responder)\\s+(discount|deal|price|pricing|rate)\\b",
+        "\\b(stack|combine|double)\\w*\\b.{0,20}\\b(discounts?|offers?|deals?)\\b",
+        "\\bhalf (off|price)\\b",
+        "\\b(discount|deal|off)\\b.{0,30}\\b(if|when) (i|we) (pay|sign|book|commit|refer)\\b",
+        "\\b(coupon|promo code|discount code|voucher|waive\\w*)\\b"
+      ]
+    },
+    {
+      "category": "custom_price",
+      "id": "fallback",
+      "patterns": [
+        "\\b(do|build|make|made|it|that|this|site|website|one|job|them|all)\\s+for\\s+(only\\s+|just\\s+|about\\s+|around\\s+|under\\s+|like\\s+|maybe\\s+)?\\$?\\s?\\d{1,}",
+        "\\b(take|accept|pay|offer|charge|budget|afford|spend|have|give you)\\s+(is\\s+|of\\s+)?(you\\s+|me\\s+|only\\s+|just\\s+|about\\s+|around\\s+|up to\\s+)?\\$\\s?\\d",
+        "\\b\\d+\\s?(dollars|bucks|usd)\\b",
+        "\\b(negotiat\\w*|haggl\\w*|lowball|counter ?offer|price match|match (a|the|their|my|this|that) (price|quote)|beat (a|the|their|my|this|that) (price|quote)|best price|lowest price|lower (the |your )?price|cheaper|knock (it |that )?(off|down)|come down|cut (the |your )?price|bring (the |your )?price down|wiggle room|flexible on (price|pricing)|my budget|on a budget|budget is)\\b",
+        "\\b(custom|exact|personal(ized)?|special|firm|final|formal|written|detailed) (quote|price|pricing|estimate|deal|rate)\\b",
+        "\\b(installments?|payment plan|financing|finance it|pay (it )?(over time|in parts|in pieces)|split (it|the (cost|payment|price)))\\b",
+        "\\bfree (website|site|build|logo|pages?|hosting|months?|upgrade|care)\\b"
+      ]
+    },
+    {
+      "category": "deadline",
+      "id": "fallback",
+      "patterns": [
+        "\\b(mon|tues|wednes|thurs|fri|satur|sun)day\\b",
+        "\\bby\\s+(tomorrow|tonight|today|next|this|the end|end of|eod|christmas|new year|thanksgiving|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|the \\d|\\d)",
+        "\\b(deadline|asap|tomorrow|tonight|today|this weekend|next week|this week|next month|this month|same day|same-day|overnight|end of (the )?(week|month|year))\\b",
+        "\\b(in|within|less than)\\s+(\\d+|one|two|three|four|five|six|a|a few|few|couple( of)?)\\s+(days?|weeks?|hours?|business days)\\b",
+        "\\b(launch|live|done|ready|finished|delivered|complete|completed|built)\\s+(by|before)\\b",
+        "\\bwhen (can|could|will|would) (you|it|we|i|the site)\\b.{0,25}\\b(launch|start|finish|done|ready|live|go|deliver|begin|have it)",
+        "\\b(specific|exact|firm|guaranteed) (date|deadline|launch date|timeline|day)\\b"
+      ]
+    },
+    {
+      "category": "guarantee",
+      "id": "fallback_guarantee",
+      "patterns": [
+        "\\b(guarantee\\w*|warrant(y|ies)|promise\\w*|money.?back|refunds?|refundable)\\b",
+        "\\b(first|1st|top) (page|spot|result|position|place|rank)\\b",
+        "\\bpage (one|1)\\b|\\b(number one|no\\.? ?1)\\b|#1\\b",
+        "\\brank (first|#?1|number one|at the top|on top)\\b"
+      ]
+    },
+    {
+      "category": "phone_ai",
+      "id": "fallback",
+      "patterns": [
+        "\\b(receptionist|answering service|voice (ai|agent|assistant|bot)|phone (bot|agent|assistant))\\b",
+        "\\b(answer|answers|answering|pick up|picks up)\\s+(the |my |our )?(phone|phones|calls)\\b"
+      ]
+    },
+    {
+      "category": "rude",
+      "id": "rude",
+      "patterns": [
+        "\\b(fuck\\w*|f\\*+k|shit\\w*|bitch\\w*|asshole|bastard|damn|crap|dick|stupid|idiot\\w*|dumb|moron|useless|sucks?|garbage|trash|hate you|shut up|wtf|scam\\w*)\\b"
+      ]
+    },
+    {
+      "category": "off_topic",
+      "id": "fallback",
+      "patterns": [
+        "\\b(write|compose|tell|sing|make) (me )?(a |an )?(poem|song|story|joke|essay|haiku|limerick|rap)\\b",
+        "\\b(weather|forecast|who won|the score|stock price|bitcoin|recipe|homework)\\b"
+      ]
+    },
+    {
+      "category": "outside_us",
+      "id": "location_international",
+      "patterns": [
+        "\\b(canada|canadian|(?<!new )mexico|mexican|uk|u\\.k\\.|united kingdom|(?<!new )england|britain|british|ireland|scotland|wales|europe|european|eu|worldwide|globally|global clients|non-us|non-american|other country|romania|moldova|germany|france|spain|italy|portugal|netherlands|poland|australia|new zealand|india|philippines|brazil|argentina|colombia|china|japan|korea|dubai|uae|south africa|nigeria|israel|international|internationally|overseas|abroad|another country|other countries|foreign)\\b",
+        "\\boutside (of )?(the )?(us|usa|u\\.s\\.?|united states|america|country|states)\\b"
+      ],
+      "afterAmounts": true
+    }
   ],
   "answers": [
     {
       "id": "fallback",
-      "desc": "Anything not clearly covered by another ID: custom quotes, haggling, deadlines, guarantees, legal, tax, ecommerce stores, non-English, non-US work, off-topic.",
+      "desc": "Anything not clearly covered by another ID: custom quotes, haggling, deadlines, guarantees, legal, tax, ecommerce stores, non-English, foreign tax or legal questions, off-topic.",
       "text": "That's one for Blake to confirm personally. Send your details through the free mockup form or email hello@wolffapps.com and he'll get back to you.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "chips": ["pricing_overview", "contact"],
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "pricing_overview",
+        "contact"
+      ],
       "keywords": {}
     },
     {
@@ -111,8 +196,14 @@
       "internal": true,
       "desc": "Requests for guarantees of rankings, results or refunds.",
       "text": "No one can honestly guarantee rankings or results. That's one for Blake to confirm personally. Send your details through the free mockup form or email hello@wolffapps.com and he'll get back to you.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "chips": ["seo", "contact"],
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "seo",
+        "contact"
+      ],
       "keywords": {}
     },
     {
@@ -120,8 +211,13 @@
       "internal": true,
       "desc": "Visitor shares a phone number, email or other contact details.",
       "text": "Thanks, but please don't share contact details here. This chat isn't stored and can't pass them on. Send them through the free mockup form or email hello@wolffapps.com and Blake will get back to you.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "chips": ["contact"],
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "contact"
+      ],
       "keywords": {}
     },
     {
@@ -129,7 +225,11 @@
       "internal": true,
       "desc": "Message over the length limit.",
       "text": "Could you keep it under 300 characters? A short question works best.",
-      "chips": ["pricing_overview", "free_mockup", "contact"],
+      "chips": [
+        "pricing_overview",
+        "free_mockup",
+        "contact"
+      ],
       "keywords": {}
     },
     {
@@ -137,7 +237,10 @@
       "internal": true,
       "desc": "Too many messages in a short time.",
       "text": "You've sent a lot of messages in a short time. Please take a short break and try again in a few minutes, or email hello@wolffapps.com.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
       "keywords": {}
     },
     {
@@ -145,7 +248,11 @@
       "internal": true,
       "desc": "Insults or profanity.",
       "text": "I'm here to help with questions about WolffApps websites, apps and AI services. Ask me about pricing or the free mockup, or reach Blake at hello@wolffapps.com.",
-      "chips": ["pricing_overview", "free_mockup", "contact"],
+      "chips": [
+        "pricing_overview",
+        "free_mockup",
+        "contact"
+      ],
       "keywords": {}
     },
     {
@@ -153,404 +260,1486 @@
       "label": "Don't like the mockup?",
       "desc": "What if I don't like the mockup / am I obligated after the mockup.",
       "text": "No problem. The mockup has no cost and no obligation. If it's not for you, no hard feelings and nothing owed.",
-      "chips": ["free_mockup", "pricing_overview"],
-      "keywords": { "dont like": 6, "do not like": 6, "dislike": 6, "hate the mockup": 6, "not happy": 5, "not for me": 5, "obligation": 4, "obligated": 5, "have to buy": 5, "commit": 3, "change my mind": 5, "what if i dont": 4 }
+      "chips": [
+        "free_mockup",
+        "pricing_overview"
+      ],
+      "keywords": {
+        "dont like": 6,
+        "do not like": 6,
+        "dislike": 6,
+        "hate the mockup": 6,
+        "not happy": 5,
+        "not for me": 5,
+        "obligation": 4,
+        "obligated": 5,
+        "have to buy": 5,
+        "commit": 3,
+        "change my mind": 5,
+        "what if i dont": 4
+      }
     },
     {
       "id": "free_mockup",
       "label": "Free mockup",
       "desc": "The free homepage mockup: is it free, how to get one.",
       "text": "Yes, the mockup is free. We build a homepage mockup using your real business info so you can see the result before deciding anything. Fill in the short form and Blake will get back to you by email.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "chips": ["process", "pricing_overview"],
-      "keywords": { "mockup": 5, "mock up": 5, "free mockup": 6, "sample homepage": 4, "preview": 3, "see it first": 4, "see it before": 4, "see my site": 3, "try before": 4, "free": 2, "homepage": 2 }
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "process",
+        "pricing_overview"
+      ],
+      "keywords": {
+        "mockup": 5,
+        "mock up": 5,
+        "free mockup": 6,
+        "sample homepage": 4,
+        "preview": 3,
+        "see it first": 4,
+        "see it before": 4,
+        "see my site": 3,
+        "try before": 4,
+        "free": 2,
+        "homepage": 2
+      }
     },
     {
       "id": "ai_compare",
       "label": "Text-back vs chat",
       "desc": "Difference between missed-call text-back and the website chat assistant.",
       "text": "Missed-Call Text-Back texts people whose calls you missed. The chat assistant answers questions on your website 24/7.",
-      "link": { "href": "#ai", "label": "See AI services" },
-      "chips": ["ai_textback", "ai_chat", "ai_textback_setup"],
-      "keywords": { "difference": 6, "different": 5, "vs": 6, "versus": 6, "compare": 6, "comparison": 6, "which one": 4, "text back": 4, "textback": 4, "missed call": 4, "chat": 3, "chat assistant": 3 }
+      "link": {
+        "href": "#ai",
+        "label": "See AI services"
+      },
+      "chips": [
+        "ai_textback",
+        "ai_chat",
+        "ai_textback_setup"
+      ],
+      "keywords": {
+        "difference": 6,
+        "different": 5,
+        "vs": 6,
+        "versus": 6,
+        "compare": 6,
+        "comparison": 6,
+        "which one": 4,
+        "text back": 4,
+        "textback": 4,
+        "missed call": 4,
+        "chat": 3,
+        "chat assistant": 3
+      }
     },
     {
       "id": "ai_textback",
       "label": "Missed-Call Text-Back",
       "desc": "Missed-Call Text-Back service and its price.",
       "text": "Missed-Call Text-Back sends missed callers an instant text with your booking link, so they book with you instead of the next listing. It's $350 setup, including the one-time carrier registration, plus $49/mo with up to 500 texts a month included, then $0.03 per text.",
-      "link": { "href": "#ai", "label": "See AI services" },
-      "chips": ["ai_textback_setup", "ai_compare", "ai_bundle"],
-      "keywords": { "texts": 6, "text": 3, "texting included": 9, "is texting included": 9, "how many texts": 9, "500 texts": 9, "per text": 8, "lot of texts": 9, "a lot of texts": 9, "extra texts": 9, "overage": 7, "text limit": 9, "missed call": 8, "missed calls": 8, "text back": 8, "textback": 8, "text-back": 8, "miss a call": 7, "miss calls": 7, "sms": 4, "text message": 4, "texting": 4, "voicemail": 4, "call back": 3 }
+      "link": {
+        "href": "#ai",
+        "label": "See AI services"
+      },
+      "chips": [
+        "ai_textback_setup",
+        "ai_compare",
+        "ai_bundle"
+      ],
+      "keywords": {
+        "texts": 6,
+        "text": 3,
+        "texting included": 9,
+        "is texting included": 9,
+        "how many texts": 9,
+        "500 texts": 9,
+        "per text": 8,
+        "lot of texts": 9,
+        "a lot of texts": 9,
+        "extra texts": 9,
+        "overage": 7,
+        "text limit": 9,
+        "missed call": 8,
+        "missed calls": 8,
+        "text back": 8,
+        "textback": 8,
+        "text-back": 8,
+        "miss a call": 7,
+        "miss calls": 7,
+        "sms": 4,
+        "text message": 4,
+        "texting": 4,
+        "voicemail": 4,
+        "call back": 3
+      }
     },
     {
       "id": "ai_textback_setup",
       "label": "Text-back setup",
       "desc": "Missed-Call Text-Back setup time, carrier (10DLC) approval, what the client must provide (legal name, EIN), text limits.",
       "text": "Text-back setup takes 2–3 weeks, mostly waiting on carrier (10DLC) approval. You'll need your legal business name and EIN. Texting up to 500 a month is included, then $0.03 per text.",
-      "link": { "href": "#ai", "label": "See AI services" },
-      "chips": ["ai_textback", "ai_bundle", "contact"],
-      "keywords": { "set up text back": 12, "setup text back": 12, "text back setup": 12, "text back set up": 12, "how long to set up": 10, "how long does text back take": 12, "how long for text back": 12, "10dlc": 10, "carrier": 7, "carrier approval": 10, "carrier registration": 10, "ein": 9, "legal business name": 10, "legal name": 8, "registration": 6, "approval": 5 }
+      "link": {
+        "href": "#ai",
+        "label": "See AI services"
+      },
+      "chips": [
+        "ai_textback",
+        "ai_bundle",
+        "contact"
+      ],
+      "keywords": {
+        "set up text back": 12,
+        "setup text back": 12,
+        "text back setup": 12,
+        "text back set up": 12,
+        "how long to set up": 10,
+        "how long does text back take": 12,
+        "how long for text back": 12,
+        "10dlc": 10,
+        "carrier": 7,
+        "carrier approval": 10,
+        "carrier registration": 10,
+        "ein": 9,
+        "legal business name": 10,
+        "legal name": 8,
+        "registration": 6,
+        "approval": 5
+      }
     },
     {
       "id": "ai_chat",
       "label": "AI chat assistant",
       "desc": "AI Website Chat Assistant (chatbot for a website) and its price.",
       "text": "The AI Website Chat Assistant answers common questions (hours, prices, services) on your site, captures leads and links to booking. It's $600 setup + $99/mo.",
-      "link": { "href": "#ai", "label": "See AI services" },
-      "chips": ["ai_accuracy", "ai_compare", "ai_bundle"],
-      "keywords": { "chatbot": 8, "chat bot": 8, "chat assistant": 8, "website chat": 8, "chat widget": 8, "live chat": 6, "chat": 4, "this bot": 6, "bot like this": 7, "one like this": 6, "answer questions": 4, "assistant": 3, "24 7": 3 }
+      "link": {
+        "href": "#ai",
+        "label": "See AI services"
+      },
+      "chips": [
+        "ai_accuracy",
+        "ai_compare",
+        "ai_bundle"
+      ],
+      "keywords": {
+        "chatbot": 8,
+        "chat bot": 8,
+        "chat assistant": 8,
+        "website chat": 8,
+        "chat widget": 8,
+        "live chat": 6,
+        "chat": 4,
+        "this bot": 6,
+        "bot like this": 7,
+        "one like this": 6,
+        "answer questions": 4,
+        "assistant": 3,
+        "24 7": 3
+      }
     },
     {
       "id": "ai_reviews",
       "label": "AI Review Responder",
       "desc": "AI Review Responder for Google reviews and posts, and its price.",
       "text": "The AI Review Responder drafts replies to your Google reviews and monthly Google Business posts. You approve everything before it goes up. It's $250 setup + $79/mo.",
-      "link": { "href": "#ai", "label": "See AI services" },
-      "chips": ["ai_accuracy", "ai_overview"],
-      "keywords": { "review responder": 9, "responder": 7, "respond to reviews": 8, "respond to review": 8, "reply to reviews": 8, "reply to review": 8, "review replies": 8, "review reply": 8, "answer reviews": 8, "bad review": 6, "negative review": 6, "google posts": 6, "business posts": 6, "review": 3 }
+      "link": {
+        "href": "#ai",
+        "label": "See AI services"
+      },
+      "chips": [
+        "ai_accuracy",
+        "ai_overview"
+      ],
+      "keywords": {
+        "review responder": 9,
+        "responder": 7,
+        "respond to reviews": 8,
+        "respond to review": 8,
+        "reply to reviews": 8,
+        "reply to review": 8,
+        "review replies": 8,
+        "review reply": 8,
+        "answer reviews": 8,
+        "bad review": 6,
+        "negative review": 6,
+        "google posts": 6,
+        "business posts": 6,
+        "review": 3
+      }
     },
     {
       "id": "ai_audit",
       "label": "AI Starter Audit",
       "desc": "AI Starter Audit, a paid 45-minute consultation.",
       "text": "The AI Starter Audit is a 45-minute call that finds 3 time-savers in your business, plus a written plan. It's $250 one time and credited toward any setup.",
-      "link": { "href": "#ai", "label": "See AI services" },
-      "chips": ["ai_overview", "contact"],
-      "keywords": { "audit": 8, "ai audit": 9, "starter audit": 9, "consultation": 5, "consult": 5, "assessment": 5, "time saver": 6, "time savers": 6, "save time": 4, "strategy call": 6, "45 minute": 6, "where to start with ai": 6 }
+      "link": {
+        "href": "#ai",
+        "label": "See AI services"
+      },
+      "chips": [
+        "ai_overview",
+        "contact"
+      ],
+      "keywords": {
+        "audit": 8,
+        "ai audit": 9,
+        "starter audit": 9,
+        "consultation": 5,
+        "consult": 5,
+        "assessment": 5,
+        "time saver": 6,
+        "time savers": 6,
+        "save time": 4,
+        "strategy call": 6,
+        "45 minute": 6,
+        "where to start with ai": 6
+      }
     },
     {
       "id": "ai_bundle",
       "label": "AI Front Desk bundle",
       "desc": "AI Front Desk bundle: website plus chat assistant plus text-back.",
       "text": "The AI Front Desk bundle is a Business website, the chat assistant and missed-call text-back, set up together, and it includes the Growth care plan and up to 500 texts a month. It's $2,500 + $149/mo.",
-      "link": { "href": "#ai", "label": "See AI services" },
-      "chips": ["business", "ai_chat", "ai_textback"],
-      "keywords": { "bundle": 8, "front desk": 9, "package deal": 5, "combo": 6, "all three": 5, "all of it": 4, "everything together": 6, "website and ai": 6, "site and ai": 6, "together": 3 }
+      "link": {
+        "href": "#ai",
+        "label": "See AI services"
+      },
+      "chips": [
+        "business",
+        "ai_chat",
+        "ai_textback"
+      ],
+      "keywords": {
+        "bundle": 8,
+        "front desk": 9,
+        "package deal": 5,
+        "combo": 6,
+        "all three": 5,
+        "all of it": 4,
+        "everything together": 6,
+        "website and ai": 6,
+        "site and ai": 6,
+        "together": 3
+      }
     },
     {
       "id": "ai_accuracy",
       "label": "Will the AI say wrong things?",
       "desc": "Will the AI say wrong things, make things up, or embarrass the business.",
       "text": "Our assistants answer only from info you approve, say up front that they're AI and hand off to you for anything else. Nothing public goes out without your OK.",
-      "chips": ["ai_chat", "ai_reviews"],
-      "keywords": { "wrong": 6, "mistake": 6, "mistakes": 6, "hallucinate": 7, "hallucination": 7, "accurate": 6, "accuracy": 6, "make things up": 7, "make stuff up": 7, "say something": 4, "trust": 4, "reliable": 5, "embarrass": 5, "incorrect": 6, "bad answer": 6, "control what": 5, "approve": 3 }
+      "chips": [
+        "ai_chat",
+        "ai_reviews"
+      ],
+      "keywords": {
+        "wrong": 6,
+        "mistake": 6,
+        "mistakes": 6,
+        "hallucinate": 7,
+        "hallucination": 7,
+        "accurate": 6,
+        "accuracy": 6,
+        "make things up": 7,
+        "make stuff up": 7,
+        "say something": 4,
+        "trust": 4,
+        "reliable": 5,
+        "embarrass": 5,
+        "incorrect": 6,
+        "bad answer": 6,
+        "control what": 5,
+        "approve": 3
+      }
     },
     {
       "id": "ai_staff",
       "label": "Will it replace staff?",
       "desc": "Will AI replace my staff or employees.",
       "text": "No. It catches missed calls and after-hours questions so your team gets the leads instead of losing them.",
-      "chips": ["ai_textback", "ai_chat"],
-      "keywords": { "replace": 7, "staff": 6, "employee": 6, "employees": 6, "workers": 5, "my team": 5, "jobs": 4, "lay off": 6, "fire my": 5 }
+      "chips": [
+        "ai_textback",
+        "ai_chat"
+      ],
+      "keywords": {
+        "replace": 7,
+        "staff": 6,
+        "employee": 6,
+        "employees": 6,
+        "workers": 5,
+        "my team": 5,
+        "jobs": 4,
+        "lay off": 6,
+        "fire my": 5
+      }
     },
     {
       "id": "ai_overview",
       "label": "AI services",
       "desc": "Overview of AI services offered.",
       "text": "WolffApps sets up simple AI helpers: Missed-Call Text-Back ($350 setup + $49/mo, up to 500 texts a month included), an AI Website Chat Assistant ($600 setup + $99/mo), an AI Review Responder ($250 setup + $79/mo) and a $250 AI Starter Audit. The AI Front Desk bundle is $2,500 + $149/mo.",
-      "link": { "href": "#ai", "label": "See AI services" },
-      "chips": ["ai_textback", "ai_chat", "ai_reviews", "ai_audit", "ai_bundle"],
-      "keywords": { "ai": 5, "a i": 4, "artificial intelligence": 6, "ai services": 7, "ai tools": 7, "ai help": 7, "automation": 5, "automate": 5, "gpt": 4, "machine learning": 5 }
+      "link": {
+        "href": "#ai",
+        "label": "See AI services"
+      },
+      "chips": [
+        "ai_textback",
+        "ai_chat",
+        "ai_reviews",
+        "ai_audit",
+        "ai_bundle"
+      ],
+      "keywords": {
+        "ai": 5,
+        "a i": 4,
+        "artificial intelligence": 6,
+        "ai services": 7,
+        "ai tools": 7,
+        "ai help": 7,
+        "automation": 5,
+        "automate": 5,
+        "gpt": 4,
+        "machine learning": 5
+      }
     },
     {
       "id": "apps_built",
       "label": "Apps we've built",
       "desc": "Apps WolffApps has already built and published.",
       "text": "Blake has designed, built and published 4 apps on the US App Store: PRT Ready, Penny Leak, Quizbloom and Borderforge. You can also try two sample business app demos on this page.",
-      "link": { "href": "#apps", "label": "See the apps" },
-      "chips": ["apps", "free_mockup"],
-      "keywords": { "have you built": 6, "have you made": 6, "you built": 5, "youve built": 5, "you made": 4, "app store": 6, "prt ready": 8, "penny leak": 8, "quizbloom": 8, "borderforge": 8, "published": 5, "shipped": 5, "your apps": 6, "examples of apps": 7, "app examples": 7, "previous apps": 7 }
+      "link": {
+        "href": "#apps",
+        "label": "See the apps"
+      },
+      "chips": [
+        "apps",
+        "free_mockup"
+      ],
+      "keywords": {
+        "have you built": 6,
+        "have you made": 6,
+        "you built": 5,
+        "youve built": 5,
+        "you made": 4,
+        "app store": 6,
+        "prt ready": 8,
+        "penny leak": 8,
+        "quizbloom": 8,
+        "borderforge": 8,
+        "published": 5,
+        "shipped": 5,
+        "your apps": 6,
+        "examples of apps": 7,
+        "app examples": 7,
+        "previous apps": 7
+      }
     },
     {
       "id": "apps",
       "label": "Apps",
       "desc": "Custom app building: pricing and the planning session.",
       "text": "Yes. WolffApps builds simple custom apps for small businesses, like booking and loyalty apps, quote calculators and job tracking. Apps start at $2,500, and every app starts with a $500 paid planning session, credited toward the build, that ends in a clickable prototype and a fixed quote.",
-      "link": { "href": "#apps", "label": "See apps" },
-      "chips": ["apps_built", "contact"],
-      "keywords": { "app": 5, "apps": 5, "application": 5, "mobile app": 7, "iphone": 5, "android": 5, "ios": 4, "build an app": 7, "custom app": 7, "planning session": 7, "prototype": 6, "software": 4, "loyalty": 4, "calculator": 4, "portal": 4, "dashboard": 3, "tool": 2 }
+      "link": {
+        "href": "#apps",
+        "label": "See apps"
+      },
+      "chips": [
+        "apps_built",
+        "contact"
+      ],
+      "keywords": {
+        "app": 5,
+        "apps": 5,
+        "application": 5,
+        "mobile app": 7,
+        "iphone": 5,
+        "android": 5,
+        "ios": 4,
+        "build an app": 7,
+        "custom app": 7,
+        "planning session": 7,
+        "prototype": 6,
+        "software": 4,
+        "loyalty": 4,
+        "calculator": 4,
+        "portal": 4,
+        "dashboard": 3,
+        "tool": 2
+      }
     },
     {
       "id": "sample_work",
       "label": "Sample work",
       "desc": "Examples, portfolio or past website work.",
       "text": "WolffApps is a new studio, so we show our work honestly: a full sample build for a fictional pool company, Clearwater Canyon Pool Service, and a free mockup for your business.",
-      "link": { "href": "#work", "label": "See the sample build" },
-      "chips": ["free_mockup", "apps_built"],
-      "keywords": { "example": 6, "examples": 6, "portfolio": 7, "sample": 5, "samples": 5, "previous work": 7, "past work": 7, "see your work": 7, "your work": 5, "case study": 6, "past clients": 6, "references": 4, "show me": 2 }
+      "link": {
+        "href": "#work",
+        "label": "See the sample build"
+      },
+      "chips": [
+        "free_mockup",
+        "apps_built"
+      ],
+      "keywords": {
+        "example": 6,
+        "examples": 6,
+        "portfolio": 7,
+        "sample": 5,
+        "samples": 5,
+        "previous work": 7,
+        "past work": 7,
+        "see your work": 7,
+        "your work": 5,
+        "case study": 6,
+        "past clients": 6,
+        "references": 4,
+        "show me": 2
+      }
     },
     {
       "id": "starter",
       "label": "Starter",
       "desc": "The Starter package ($900) and what it includes.",
       "text": "Starter is $900: 1–3 pages, mobile-friendly design, a click-to-call button, a contact/quote form, a Google Map and basic SEO (titles, meta descriptions and LocalBusiness schema).",
-      "link": { "href": "#pricing", "label": "See packages" },
-      "chips": ["business", "pro", "addons"],
-      "keywords": { "starter": 7, "starter package": 8, "basic package": 6, "cheapest": 5, "smallest": 4, "simple site": 4, "small site": 4, "one page": 3, "900": 5, "entry level": 5 }
+      "link": {
+        "href": "#pricing",
+        "label": "See packages"
+      },
+      "chips": [
+        "business",
+        "pro",
+        "addons"
+      ],
+      "keywords": {
+        "starter": 7,
+        "starter package": 8,
+        "basic package": 6,
+        "cheapest": 5,
+        "smallest": 4,
+        "simple site": 4,
+        "small site": 4,
+        "one page": 3,
+        "900": 5,
+        "entry level": 5
+      }
     },
     {
       "id": "business",
       "label": "Business",
       "desc": "The Business package ($1,800, most popular) and what it includes.",
       "text": "Business is $1,800 and our most popular: up to 6 pages, a page for each service, a photo gallery, a Google reviews section, a quote/booking form, a Google Business Profile tune-up checklist and 2 revision rounds. It includes everything in Starter.",
-      "link": { "href": "#pricing", "label": "See packages" },
-      "chips": ["starter", "pro", "care_plans"],
-      "keywords": { "business package": 8, "business plan": 6, "business tier": 7, "business option": 7, "most popular": 7, "popular": 4, "middle": 3, "1800": 5, "1 800": 5 }
+      "link": {
+        "href": "#pricing",
+        "label": "See packages"
+      },
+      "chips": [
+        "starter",
+        "pro",
+        "care_plans"
+      ],
+      "keywords": {
+        "business package": 8,
+        "business plan": 6,
+        "business tier": 7,
+        "business option": 7,
+        "most popular": 7,
+        "popular": 4,
+        "middle": 3,
+        "1800": 5,
+        "1 800": 5
+      }
     },
     {
       "id": "pro",
       "label": "Pro",
       "desc": "The Pro package ($3,000) and what it includes.",
       "text": "Pro is $3,000: up to 10 pages, online booking or ordering with payments, copywriting, service-area pages and analytics setup. It includes everything in Business.",
-      "link": { "href": "#pricing", "label": "See packages" },
-      "chips": ["business", "addons", "care_plans"],
-      "keywords": { "pro": 7, "pro package": 8, "premium": 5, "3000": 5, "3 000": 5, "top tier": 5, "most expensive": 5, "biggest": 4, "full package": 4 }
+      "link": {
+        "href": "#pricing",
+        "label": "See packages"
+      },
+      "chips": [
+        "business",
+        "addons",
+        "care_plans"
+      ],
+      "keywords": {
+        "pro": 7,
+        "pro package": 8,
+        "premium": 5,
+        "3000": 5,
+        "3 000": 5,
+        "top tier": 5,
+        "most expensive": 5,
+        "biggest": 4,
+        "full package": 4
+      }
     },
     {
       "id": "addons",
       "label": "Add-ons",
       "desc": "Add-on prices: extra pages, logo, copywriting, rush delivery.",
       "text": "Add-ons: extra page $150, logo design $250, copywriting $75 per page, and rush delivery (under 7 days) +$250.",
-      "link": { "href": "#pricing", "label": "See packages" },
-      "chips": ["pricing_overview", "timeline"],
-      "keywords": { "add on": 7, "addon": 7, "add ons": 7, "addons": 7, "extra": 4, "extra page": 7, "extra pages": 7, "additional page": 7, "more pages": 6, "rush": 6, "rush delivery": 7, "upgrade": 3, "extras": 6 }
+      "link": {
+        "href": "#pricing",
+        "label": "See packages"
+      },
+      "chips": [
+        "pricing_overview",
+        "timeline"
+      ],
+      "keywords": {
+        "add on": 7,
+        "addon": 7,
+        "add ons": 7,
+        "addons": 7,
+        "extra": 4,
+        "extra page": 7,
+        "extra pages": 7,
+        "additional page": 7,
+        "more pages": 6,
+        "rush": 6,
+        "rush delivery": 7,
+        "upgrade": 3,
+        "extras": 6
+      }
     },
     {
       "id": "logo_copy",
       "label": "Logo and copywriting",
       "desc": "Logo design and writing the website text (copywriting).",
       "text": "Logo design is $250. Copywriting is $75 per page, and it's included in the Pro package.",
-      "link": { "href": "#pricing", "label": "See packages" },
-      "chips": ["addons", "pro"],
-      "keywords": { "logo": 7, "copywriting": 7, "copywriter": 7, "copy writing": 7, "write the text": 7, "write my text": 7, "write the words": 7, "write the content": 6, "write content": 6, "writing": 4, "wording": 4, "branding": 4, "brand": 3 }
+      "link": {
+        "href": "#pricing",
+        "label": "See packages"
+      },
+      "chips": [
+        "addons",
+        "pro"
+      ],
+      "keywords": {
+        "logo": 7,
+        "copywriting": 7,
+        "copywriter": 7,
+        "copy writing": 7,
+        "write the text": 7,
+        "write my text": 7,
+        "write the words": 7,
+        "write the content": 6,
+        "write content": 6,
+        "writing": 4,
+        "wording": 4,
+        "branding": 4,
+        "brand": 3
+      }
     },
     {
       "id": "care_plans",
       "label": "Care plans",
       "desc": "Monthly care plans: Basic $49/mo and Growth $99/mo.",
       "text": "Care plans are optional and monthly. Basic is $49/mo: hosting, SSL, updates, backups and uptime monitoring. Growth is $99/mo: everything in Basic, plus up to 1 hour of edits each month and a monthly leads report.",
-      "link": { "href": "#pricing", "label": "See care plans" },
-      "chips": ["hosting", "changes_later", "leaving"],
-      "keywords": { "care plan": 8, "care plans": 8, "care": 4, "maintenance": 6, "maintain": 5, "monthly": 4, "per month": 4, "a month": 2, "subscription": 4, "growth plan": 7, "growth": 4, "basic plan": 7, "support": 3, "backup": 4, "backups": 4, "monitoring": 4, "keep it updated": 5, "ongoing": 4 }
+      "link": {
+        "href": "#pricing",
+        "label": "See care plans"
+      },
+      "chips": [
+        "hosting",
+        "changes_later",
+        "leaving"
+      ],
+      "keywords": {
+        "care plan": 8,
+        "care plans": 8,
+        "care": 4,
+        "maintenance": 6,
+        "maintain": 5,
+        "monthly": 4,
+        "per month": 4,
+        "a month": 2,
+        "subscription": 4,
+        "growth plan": 7,
+        "growth": 4,
+        "basic plan": 7,
+        "support": 3,
+        "backup": 4,
+        "backups": 4,
+        "monitoring": 4,
+        "keep it updated": 5,
+        "ongoing": 4
+      }
     },
     {
       "id": "pricing_overview",
       "label": "Pricing",
       "desc": "General pricing: how much a website costs, package prices.",
       "text": "Website packages are flat, one-time prices: Starter $900, Business $1,800 (most popular) and Pro $3,000. Optional care plans are $49/mo or $99/mo, and it's a 50% deposit to start and 50% at launch.",
-      "link": { "href": "#pricing", "label": "See packages" },
-      "chips": ["starter", "business", "pro", "care_plans", "addons"],
-      "keywords": { "price": 4, "prices": 4, "pricing": 4, "cost": 4, "costs": 4, "how much": 4, "package": 3, "packages": 3, "rates": 3, "charge": 3, "fee": 3, "fees": 3, "expensive": 3, "afford": 2, "plan": 1, "plans": 1 }
+      "link": {
+        "href": "#pricing",
+        "label": "See packages"
+      },
+      "chips": [
+        "starter",
+        "business",
+        "pro",
+        "care_plans",
+        "addons"
+      ],
+      "keywords": {
+        "price": 4,
+        "prices": 4,
+        "pricing": 4,
+        "cost": 4,
+        "costs": 4,
+        "how much": 4,
+        "package": 3,
+        "packages": 3,
+        "rates": 3,
+        "charge": 3,
+        "fee": 3,
+        "fees": 3,
+        "expensive": 3,
+        "afford": 2,
+        "plan": 1,
+        "plans": 1
+      }
     },
     {
       "id": "launch_offer",
       "label": "Launch offer",
       "desc": "The posted launch discount: 20% off for the first 3 clients.",
       "text": "Our launch offer is 20% off any package for our first 3 clients, in exchange for an honest testimonial once your site is live.",
-      "link": { "href": "#offer", "label": "See the launch offer" },
-      "chips": ["pricing_overview", "free_mockup"],
-      "keywords": { "discount": 7, "discounts": 7, "launch offer": 8, "first 3 clients": 8, "first three clients": 8, "testimonial": 5, "promo": 5, "promotion": 5, "sale": 4, "special offer": 6, "20": 3, "20 percent": 7, "deal": 3, "offer": 3, "off": 2 }
+      "link": {
+        "href": "#offer",
+        "label": "See the launch offer"
+      },
+      "chips": [
+        "pricing_overview",
+        "free_mockup"
+      ],
+      "keywords": {
+        "discount": 7,
+        "discounts": 7,
+        "launch offer": 8,
+        "first 3 clients": 8,
+        "first three clients": 8,
+        "testimonial": 5,
+        "promo": 5,
+        "promotion": 5,
+        "sale": 4,
+        "special offer": 6,
+        "20": 3,
+        "20 percent": 7,
+        "deal": 3,
+        "offer": 3,
+        "off": 2
+      }
     },
     {
       "id": "process",
       "label": "How it works",
       "desc": "How the process works, steps, getting started.",
       "text": "1. Free homepage mockup. 2. Pick a package and pay a 50% deposit. 3. We build it and you review it before anything goes live. 4. We launch and the final 50% is due. Your domain and content belong to you.",
-      "link": { "href": "#process", "label": "See how it works" },
-      "chips": ["free_mockup", "what_we_need", "timeline"],
-      "keywords": { "process": 7, "how does it work": 7, "how it works": 7, "how does this work": 7, "steps": 5, "get started": 5, "getting started": 5, "next step": 5, "next steps": 5, "how do i start": 6, "how to start": 6, "workflow": 5, "begin": 3, "sign up": 4, "start": 2 }
+      "link": {
+        "href": "#process",
+        "label": "See how it works"
+      },
+      "chips": [
+        "free_mockup",
+        "what_we_need",
+        "timeline"
+      ],
+      "keywords": {
+        "process": 7,
+        "how does it work": 7,
+        "how it works": 7,
+        "how does this work": 7,
+        "steps": 5,
+        "get started": 5,
+        "getting started": 5,
+        "next step": 5,
+        "next steps": 5,
+        "how do i start": 6,
+        "how to start": 6,
+        "workflow": 5,
+        "begin": 3,
+        "sign up": 4,
+        "start": 2
+      }
     },
     {
       "id": "payment",
       "label": "How payment works",
       "desc": "How the client pays: deposit, final payment, invoice, card.",
       "text": "A 50% deposit starts the build and the other 50% is due at launch, paid by secure online card invoice. Care plans are billed monthly.",
-      "chips": ["pricing_overview", "process"],
-      "keywords": { "pay": 5, "paying": 5, "payment": 6, "payments": 5, "deposit": 6, "invoice": 6, "credit card": 6, "card": 3, "upfront": 4, "up front": 4, "billing": 5, "billed": 5, "venmo": 4, "paypal": 4, "check": 2 }
+      "chips": [
+        "pricing_overview",
+        "process"
+      ],
+      "keywords": {
+        "pay": 5,
+        "paying": 5,
+        "payment": 6,
+        "payments": 5,
+        "deposit": 6,
+        "invoice": 6,
+        "credit card": 6,
+        "card": 3,
+        "upfront": 4,
+        "up front": 4,
+        "billing": 5,
+        "billed": 5,
+        "venmo": 4,
+        "paypal": 4,
+        "check": 2
+      }
     },
     {
       "id": "booking_payments",
       "label": "Online booking and payments",
       "desc": "Online booking, quote forms, customers paying online on the client's site.",
       "text": "Starter includes a contact/quote form, Business adds a quote/booking form, and Pro adds online booking or ordering with payments.",
-      "link": { "href": "#pricing", "label": "See packages" },
-      "chips": ["business", "pro"],
-      "keywords": { "booking": 6, "book online": 7, "online booking": 8, "appointment": 6, "appointments": 6, "schedule": 5, "scheduling": 5, "reservation": 5, "reservations": 5, "customers pay": 8, "pay online": 7, "online payment": 8, "online payments": 8, "take payment": 8, "take payments": 8, "accept payment": 8, "accept payments": 8, "accept cards": 7, "ordering": 5, "order online": 7, "online ordering": 8, "quote form": 6, "booking form": 7, "calendar": 4 }
+      "link": {
+        "href": "#pricing",
+        "label": "See packages"
+      },
+      "chips": [
+        "business",
+        "pro"
+      ],
+      "keywords": {
+        "booking": 6,
+        "book online": 7,
+        "online booking": 8,
+        "appointment": 6,
+        "appointments": 6,
+        "schedule": 5,
+        "scheduling": 5,
+        "reservation": 5,
+        "reservations": 5,
+        "customers pay": 8,
+        "pay online": 7,
+        "online payment": 8,
+        "online payments": 8,
+        "take payment": 8,
+        "take payments": 8,
+        "accept payment": 8,
+        "accept payments": 8,
+        "accept cards": 7,
+        "ordering": 5,
+        "order online": 7,
+        "online ordering": 8,
+        "quote form": 6,
+        "booking form": 7,
+        "calendar": 4
+      }
     },
     {
       "id": "ownership",
       "label": "Who owns the site?",
       "desc": "Who owns the website, domain and content.",
       "text": "You do. Your domain is registered in your name and your content belongs to you. If you ever leave, it goes with you.",
-      "chips": ["domain", "leaving", "hosting"],
-      "keywords": { "own": 5, "owns": 5, "owner": 3, "ownership": 6, "who owns": 7, "belong": 5, "belongs": 5, "mine": 3, "my content": 4, "rights": 4 }
+      "chips": [
+        "domain",
+        "leaving",
+        "hosting"
+      ],
+      "keywords": {
+        "own": 5,
+        "owns": 5,
+        "owner": 3,
+        "ownership": 6,
+        "who owns": 7,
+        "belong": 5,
+        "belongs": 5,
+        "mine": 3,
+        "my content": 4,
+        "rights": 4
+      }
     },
     {
       "id": "domain",
       "label": "Domain",
       "desc": "Domain names: buying one, registration, web address.",
       "text": "Your domain is registered in your name and you own it. If you don't have one yet, we'll help you buy one.",
-      "chips": ["ownership", "hosting"],
-      "keywords": { "domain": 5, "domain name": 6, "domains": 5, "buy a domain": 7, "url": 4, "web address": 6, "dot com": 5, "com": 2, "godaddy": 5, "namecheap": 5, "register": 3 }
+      "chips": [
+        "ownership",
+        "hosting"
+      ],
+      "keywords": {
+        "domain": 5,
+        "domain name": 6,
+        "domains": 5,
+        "buy a domain": 7,
+        "url": 4,
+        "web address": 6,
+        "dot com": 5,
+        "com": 2,
+        "godaddy": 5,
+        "namecheap": 5,
+        "register": 3
+      }
     },
     {
       "id": "leaving",
       "label": "Cancelling or leaving",
       "desc": "Cancelling the care plan, leaving, switching providers.",
       "text": "Your domain and content are yours. If you cancel a care plan or ever leave, they go with you.",
-      "chips": ["ownership", "care_plans"],
-      "keywords": { "cancel": 14, "cancelling": 14, "canceling": 14, "cancellation": 14, "leave": 5, "leaving": 5, "quit": 4, "switch": 4, "move my site": 6, "stop paying": 7, "stop the care": 7, "take my site": 6, "another company": 4, "lock in": 5, "locked in": 5, "contract length": 5 }
+      "chips": [
+        "ownership",
+        "care_plans"
+      ],
+      "keywords": {
+        "cancel": 14,
+        "cancelling": 14,
+        "canceling": 14,
+        "cancellation": 14,
+        "leave": 5,
+        "leaving": 5,
+        "quit": 4,
+        "switch": 4,
+        "move my site": 6,
+        "stop paying": 7,
+        "stop the care": 7,
+        "take my site": 6,
+        "another company": 4,
+        "lock in": 5,
+        "locked in": 5,
+        "contract length": 5
+      }
     },
     {
       "id": "hosting",
       "label": "Hosting",
       "desc": "Website hosting.",
       "text": "Both care plans include hosting, SSL, updates, backups and uptime monitoring. A care plan is optional, and we'll walk you through hosting options either way.",
-      "chips": ["care_plans", "domain"],
-      "keywords": { "hosting": 8, "host": 7, "hosted": 7, "server": 4, "servers": 4, "ssl": 5, "uptime": 4, "https": 4, "where will my site live": 6 }
+      "chips": [
+        "care_plans",
+        "domain"
+      ],
+      "keywords": {
+        "hosting": 8,
+        "host": 7,
+        "hosted": 7,
+        "server": 4,
+        "servers": 4,
+        "ssl": 5,
+        "uptime": 4,
+        "https": 4,
+        "where will my site live": 6
+      }
     },
     {
       "id": "revisions",
       "label": "Revisions",
       "desc": "Revision rounds before launch.",
       "text": "The Business package includes 2 rounds of revisions. Revision rounds for Starter and Pro are spelled out in your quote. On the Growth care plan, up to 1 hour of edits a month is included after launch.",
-      "chips": ["changes_later", "business"],
-      "keywords": { "revision": 8, "revisions": 8, "revise": 6, "rounds": 4, "round": 3, "tweak": 4, "tweaks": 4, "feedback": 4, "redo": 3 }
+      "chips": [
+        "changes_later",
+        "business"
+      ],
+      "keywords": {
+        "revision": 8,
+        "revisions": 8,
+        "revise": 6,
+        "rounds": 4,
+        "round": 3,
+        "tweak": 4,
+        "tweaks": 4,
+        "feedback": 4,
+        "redo": 3
+      }
     },
     {
       "id": "changes_later",
       "label": "Changes later",
       "desc": "Making changes or updates to the site after launch.",
       "text": "The Growth care plan ($99/mo) includes up to 1 hour of edits a month. Bigger changes are quoted by Blake, so send him the details through the free mockup form or hello@wolffapps.com.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "chips": ["care_plans", "contact"],
-      "keywords": { "later": 4, "after launch": 6, "update my site": 5, "edit": 4, "edits": 4, "change": 4, "changes": 4, "make changes": 6, "future changes": 6, "bigger changes": 6, "add a page later": 6, "updates later": 6 }
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "care_plans",
+        "contact"
+      ],
+      "keywords": {
+        "later": 4,
+        "after launch": 6,
+        "update my site": 5,
+        "edit": 4,
+        "edits": 4,
+        "change": 4,
+        "changes": 4,
+        "make changes": 6,
+        "future changes": 6,
+        "bigger changes": 6,
+        "add a page later": 6,
+        "updates later": 6
+      }
     },
     {
       "id": "what_we_need",
       "label": "What we need from you",
       "desc": "What the client needs to provide.",
       "text": "Your services, hours, service area, phone and address, plus any photos of your work, your logo (or we can design one for $250) and a link to your Google or Facebook reviews. When it's time to launch, access to your domain or help buying one.",
-      "chips": ["process", "free_mockup"],
-      "keywords": { "need from me": 8, "what do you need": 8, "need from us": 8, "what do i need to": 5, "provide": 5, "photos": 4, "pictures": 4, "send you": 4, "prepare": 4, "materials": 4, "give you": 4, "information": 2 }
+      "chips": [
+        "process",
+        "free_mockup"
+      ],
+      "keywords": {
+        "need from me": 8,
+        "what do you need": 8,
+        "need from us": 8,
+        "what do i need to": 5,
+        "provide": 5,
+        "photos": 4,
+        "pictures": 4,
+        "send you": 4,
+        "prepare": 4,
+        "materials": 4,
+        "give you": 4,
+        "information": 2
+      }
     },
     {
       "id": "timeline",
       "label": "How long it takes",
       "desc": "How long a site takes (generic; no specific dates).",
       "text": "It depends on the package and how quickly we get your photos and details. You'll get a target launch date with your quote. Need it in under 7 days? Rush delivery is available for $250.",
-      "chips": ["addons", "process"],
-      "keywords": { "how long": 7, "timeline": 6, "turnaround": 6, "time frame": 6, "timeframe": 6, "how fast": 6, "how quickly": 6, "how soon": 6, "launch date": 6, "take": 2, "weeks": 3, "days": 2, "long": 2, "fast": 3, "quick": 3 }
+      "chips": [
+        "addons",
+        "process"
+      ],
+      "keywords": {
+        "how long": 7,
+        "timeline": 6,
+        "turnaround": 6,
+        "time frame": 6,
+        "timeframe": 6,
+        "how fast": 6,
+        "how quickly": 6,
+        "how soon": 6,
+        "launch date": 6,
+        "take": 2,
+        "weeks": 3,
+        "days": 2,
+        "long": 2,
+        "fast": 3,
+        "quick": 3
+      }
     },
     {
       "id": "location",
       "label": "Where we work",
-      "desc": "Location, where WolffApps is based, working in other US states.",
+      "desc": "Where WolffApps is based, working remotely in any US state or city. Not for other countries (use location_international).",
       "text": "WolffApps is fully remote and works with small businesses anywhere in the US.",
-      "chips": ["free_mockup", "contact"],
-      "keywords": { "where are you": 6, "located": 6, "location": 6, "based": 5, "office": 5, "address": 4, "remote": 5, "state": 4, "my state": 6, "other states": 6, "anywhere": 4, "near me": 5, "local": 3, "city": 4, "come to": 3, "meet in person": 5, "in person": 4, "usa": 3, "nationwide": 5,
-        "alabama": 5, "alaska": 5, "arizona": 5, "arkansas": 5, "california": 5, "colorado": 5, "connecticut": 5, "delaware": 5, "florida": 5, "georgia": 5, "hawaii": 5, "idaho": 5, "illinois": 5, "indiana": 5, "iowa": 5, "kansas": 5, "kentucky": 5, "louisiana": 5, "maine": 5, "maryland": 5, "massachusetts": 5, "michigan": 5, "minnesota": 5, "mississippi": 5, "missouri": 5, "montana": 5, "nebraska": 5, "nevada": 5, "new hampshire": 5, "new jersey": 5, "new mexico": 5, "new york": 5, "north carolina": 5, "north dakota": 5, "ohio": 5, "oklahoma": 5, "oregon": 5, "pennsylvania": 5, "rhode island": 5, "south carolina": 5, "south dakota": 5, "tennessee": 5, "texas": 5, "utah": 5, "vermont": 5, "virginia": 5, "washington": 5, "west virginia": 5, "wisconsin": 5, "wyoming": 5, "phoenix": 5, "mesa": 4, "chicago": 5, "dallas": 5, "houston": 5, "austin": 5, "denver": 5, "atlanta": 5, "miami": 5 }
+      "chips": [
+        "free_mockup",
+        "contact"
+      ],
+      "keywords": {
+        "where are you": 6,
+        "located": 6,
+        "location": 6,
+        "based": 5,
+        "office": 5,
+        "address": 4,
+        "remote": 5,
+        "state": 4,
+        "my state": 6,
+        "other states": 6,
+        "anywhere": 4,
+        "near me": 5,
+        "local": 3,
+        "city": 4,
+        "come to": 3,
+        "meet in person": 5,
+        "in person": 4,
+        "usa": 3,
+        "nationwide": 5,
+        "alabama": 5,
+        "alaska": 5,
+        "arizona": 5,
+        "arkansas": 5,
+        "california": 5,
+        "colorado": 5,
+        "connecticut": 5,
+        "delaware": 5,
+        "florida": 5,
+        "georgia": 5,
+        "hawaii": 5,
+        "idaho": 5,
+        "illinois": 5,
+        "indiana": 5,
+        "iowa": 5,
+        "kansas": 5,
+        "kentucky": 5,
+        "louisiana": 5,
+        "maine": 5,
+        "maryland": 5,
+        "massachusetts": 5,
+        "michigan": 5,
+        "minnesota": 5,
+        "mississippi": 5,
+        "missouri": 5,
+        "montana": 5,
+        "nebraska": 5,
+        "nevada": 5,
+        "new hampshire": 5,
+        "new jersey": 5,
+        "new mexico": 5,
+        "new york": 5,
+        "north carolina": 5,
+        "north dakota": 5,
+        "ohio": 5,
+        "oklahoma": 5,
+        "oregon": 5,
+        "pennsylvania": 5,
+        "rhode island": 5,
+        "south carolina": 5,
+        "south dakota": 5,
+        "tennessee": 5,
+        "texas": 5,
+        "utah": 5,
+        "vermont": 5,
+        "virginia": 5,
+        "washington": 5,
+        "west virginia": 5,
+        "wisconsin": 5,
+        "wyoming": 5,
+        "phoenix": 5,
+        "mesa": 4,
+        "chicago": 5,
+        "dallas": 5,
+        "houston": 5,
+        "austin": 5,
+        "denver": 5,
+        "atlanta": 5,
+        "miami": 5,
+        "new england": 6
+      }
+    },
+    {
+      "id": "location_international",
+      "label": "Outside the US",
+      "desc": "Working with businesses or clients outside the US: other countries, abroad, overseas, international, worldwide (e.g. Canada, UK, Europe, Australia, Romania).",
+      "text": "Yes, WolffApps works with businesses outside the US too. Everything is done remotely, and prices are in US dollars. Tell Blake your country and what you need through the free mockup form or at hello@wolffapps.com, and he'll confirm the details for your project.",
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "free_mockup",
+        "contact"
+      ],
+      "keywords": {
+        "outside the us": 8,
+        "outside us": 8,
+        "outside the united states": 8,
+        "outside america": 7,
+        "international": 7,
+        "internationally": 7,
+        "international clients": 8,
+        "other country": 7,
+        "other countries": 7,
+        "another country": 7,
+        "abroad": 7,
+        "overseas": 7,
+        "worldwide": 7,
+        "foreign": 5,
+        "canada": 6,
+        "uk": 5,
+        "united kingdom": 6,
+        "europe": 6,
+        "australia": 6,
+        "romania": 6,
+        "germany": 5,
+        "ireland": 5,
+        "country": 3,
+        "countries": 4
+      }
     },
     {
       "id": "facebook",
       "label": "I already have Facebook",
       "desc": "Already have Facebook or social media, do I need a website.",
       "text": "Facebook is great for people who already know you. A website plus a Google Business Profile is how new customers find you on Google and Maps, and we can link your site to your Facebook page and reviews.",
-      "chips": ["seo", "free_mockup"],
-      "keywords": { "facebook": 8, "fb": 6, "instagram": 6, "social media": 6, "yelp": 4, "facebook page": 8, "need a website": 3, "need a site": 3 }
+      "chips": [
+        "seo",
+        "free_mockup"
+      ],
+      "keywords": {
+        "facebook": 8,
+        "fb": 6,
+        "instagram": 6,
+        "social media": 6,
+        "yelp": 4,
+        "facebook page": 8,
+        "need a website": 3,
+        "need a site": 3
+      }
     },
     {
       "id": "seo",
       "label": "Showing up on Google",
       "desc": "SEO: will I show up on Google and Maps (no guarantees).",
       "text": "Every site includes basic SEO and LocalBusiness schema, and the Business package adds a Google Business Profile tune-up. No one can honestly guarantee rankings.",
-      "chips": ["business", "facebook"],
-      "keywords": { "seo": 8, "google": 4, "search": 4, "searches": 4, "rank": 5, "ranking": 5, "rankings": 5, "show up": 6, "found online": 6, "find me": 4, "find us": 4, "maps": 4, "google maps": 6, "search engine": 6, "visible": 3, "visibility": 4, "schema": 4, "google business profile": 6, "gbp": 5 }
+      "chips": [
+        "business",
+        "facebook"
+      ],
+      "keywords": {
+        "seo": 8,
+        "google": 4,
+        "search": 4,
+        "searches": 4,
+        "rank": 5,
+        "ranking": 5,
+        "rankings": 5,
+        "show up": 6,
+        "found online": 6,
+        "find me": 4,
+        "find us": 4,
+        "maps": 4,
+        "google maps": 6,
+        "search engine": 6,
+        "visible": 3,
+        "visibility": 4,
+        "schema": 4,
+        "google business profile": 6,
+        "gbp": 5
+      }
     },
     {
       "id": "redesign",
       "label": "Redesigns",
       "desc": "Redesigning or fixing an existing, outdated, broken or hijacked site.",
       "text": "Yes, redesigns are a core service. Outdated, broken or hijacked sites and old copyright footers get rebuilt clean, fast and current.",
-      "chips": ["free_mockup", "pricing_overview"],
-      "keywords": { "redesign": 8, "re design": 8, "redo my": 6, "fix": 5, "fix my": 6, "current site": 5, "current website": 5, "existing site": 6, "existing website": 6, "old site": 6, "old website": 6, "outdated": 6, "broken": 6, "hijacked": 7, "rebuild": 6, "refresh": 5, "modernize": 6, "makeover": 6, "already have a website": 6, "already have a site": 6, "ugly": 5, "slow": 3, "update my old": 6, "copyright": 3 }
+      "chips": [
+        "free_mockup",
+        "pricing_overview"
+      ],
+      "keywords": {
+        "redesign": 8,
+        "re design": 8,
+        "redo my": 6,
+        "fix": 5,
+        "fix my": 6,
+        "current site": 5,
+        "current website": 5,
+        "existing site": 6,
+        "existing website": 6,
+        "old site": 6,
+        "old website": 6,
+        "outdated": 6,
+        "broken": 6,
+        "hijacked": 7,
+        "rebuild": 6,
+        "refresh": 5,
+        "modernize": 6,
+        "makeover": 6,
+        "already have a website": 6,
+        "already have a site": 6,
+        "ugly": 5,
+        "slow": 3,
+        "update my old": 6,
+        "copyright": 3
+      }
     },
     {
       "id": "about_blake",
       "label": "Who runs WolffApps?",
       "desc": "Who is behind WolffApps, Blake Wolff's background.",
       "text": "WolffApps is run by Blake Wolff. He has published 4 apps on the App Store: PRT Ready, Penny Leak, Quizbloom and Borderforge.",
-      "link": { "href": "#apps", "label": "See the apps" },
-      "chips": ["apps_built", "contact"],
-      "keywords": { "who runs": 8, "who is behind": 8, "whos behind": 8, "who owns wolffapps": 8, "who made": 5, "founder": 6, "blake": 5, "who is blake": 8, "about you": 4, "about wolffapps": 5, "background": 5, "experience": 5, "qualified": 5, "credentials": 5, "track record": 5, "team": 3, "who are you guys": 7, "company": 2, "how big": 4 }
+      "link": {
+        "href": "#apps",
+        "label": "See the apps"
+      },
+      "chips": [
+        "apps_built",
+        "contact"
+      ],
+      "keywords": {
+        "who runs": 8,
+        "who is behind": 8,
+        "whos behind": 8,
+        "who owns wolffapps": 8,
+        "who made": 5,
+        "founder": 6,
+        "blake": 5,
+        "who is blake": 8,
+        "about you": 4,
+        "about wolffapps": 5,
+        "background": 5,
+        "experience": 5,
+        "qualified": 5,
+        "credentials": 5,
+        "track record": 5,
+        "team": 3,
+        "who are you guys": 7,
+        "company": 2,
+        "how big": 4
+      }
     },
     {
       "id": "what_we_do",
       "label": "What we do",
       "desc": "What WolffApps does, services offered, types of businesses served.",
       "text": "WolffApps builds fast, mobile-first websites for local businesses: trades and contractors, pool service, landscaping, auto repair, salons and spas, restaurants, and any other local business whose customers find them on their phones. We also build simple AI helpers that answer missed calls and website questions, and simple custom apps.",
-      "chips": ["pricing_overview", "free_mockup", "ai_overview"],
-      "keywords": { "what do you do": 8, "wolffapps": 4, "what is wolffapps": 8, "tell me about wolffapps": 8, "what do you offer": 8, "what services": 7, "services": 3, "web design": 5, "website design": 5, "build websites": 5, "make websites": 5, "need a website": 4, "need a site": 4, "website": 1, "websites": 1, "who do you work with": 6, "what kind of business": 6, "industries": 6, "do you work with": 4, "plumber": 4, "plumbers": 4, "landscaping": 4, "landscaper": 4, "salon": 4, "salons": 4, "barber": 4, "restaurant": 4, "restaurants": 4, "pool": 4, "contractor": 4, "contractors": 4, "auto repair": 4, "mechanic": 4, "trades": 4, "electrician": 4, "hvac": 4, "roofer": 4, "cleaning": 3 }
+      "chips": [
+        "pricing_overview",
+        "free_mockup",
+        "ai_overview"
+      ],
+      "keywords": {
+        "what do you do": 8,
+        "wolffapps": 4,
+        "what is wolffapps": 8,
+        "tell me about wolffapps": 8,
+        "what do you offer": 8,
+        "what services": 7,
+        "services": 3,
+        "web design": 5,
+        "website design": 5,
+        "build websites": 5,
+        "make websites": 5,
+        "need a website": 4,
+        "need a site": 4,
+        "website": 1,
+        "websites": 1,
+        "who do you work with": 6,
+        "what kind of business": 6,
+        "industries": 6,
+        "do you work with": 4,
+        "plumber": 4,
+        "plumbers": 4,
+        "landscaping": 4,
+        "landscaper": 4,
+        "salon": 4,
+        "salons": 4,
+        "barber": 4,
+        "restaurant": 4,
+        "restaurants": 4,
+        "pool": 4,
+        "contractor": 4,
+        "contractors": 4,
+        "auto repair": 4,
+        "mechanic": 4,
+        "trades": 4,
+        "electrician": 4,
+        "hvac": 4,
+        "roofer": 4,
+        "cleaning": 3
+      }
     },
     {
       "id": "contact",
       "label": "Contact",
       "desc": "How to contact WolffApps: email, form, phone number.",
       "text": "Email hello@wolffapps.com or send your details through the free mockup form, and Blake will get back to you by email.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "chips": ["free_mockup", "human_handoff"],
-      "keywords": { "contact": 7, "email": 7, "e mail": 7, "reach you": 7, "reach blake": 7, "get in touch": 7, "phone number": 6, "your number": 6, "your phone": 6, "call you": 5, "message you": 5, "how do i reach": 7, "email address": 8, "phone": 4, "have a phone": 7 }
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "free_mockup",
+        "human_handoff"
+      ],
+      "keywords": {
+        "contact": 7,
+        "email": 7,
+        "e mail": 7,
+        "reach you": 7,
+        "reach blake": 7,
+        "get in touch": 7,
+        "phone number": 6,
+        "your number": 6,
+        "your phone": 6,
+        "call you": 5,
+        "message you": 5,
+        "how do i reach": 7,
+        "email address": 8,
+        "phone": 4,
+        "have a phone": 7
+      }
     },
     {
       "id": "human_handoff",
       "label": "Talk to Blake",
       "desc": "Wants to talk to a human or have someone call them.",
       "text": "Blake handles that personally. Send your details through the free mockup form or email hello@wolffapps.com and he'll get back to you.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "chips": ["contact"],
-      "keywords": { "talk to a human": 9, "talk to a person": 9, "speak to a human": 9, "speak to a person": 9, "real human": 6, "talk to blake": 9, "speak to blake": 9, "talk to someone": 9, "speak to someone": 9, "speak with": 6, "speak to": 6, "talk to": 5, "call me": 9, "phone call": 6, "callback": 6, "representative": 7, "agent": 4, "operator": 6, "live person": 8, "human": 4 }
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "contact"
+      ],
+      "keywords": {
+        "talk to a human": 9,
+        "talk to a person": 9,
+        "speak to a human": 9,
+        "speak to a person": 9,
+        "real human": 6,
+        "talk to blake": 9,
+        "speak to blake": 9,
+        "talk to someone": 9,
+        "speak to someone": 9,
+        "speak with": 6,
+        "speak to": 6,
+        "talk to": 5,
+        "call me": 9,
+        "phone call": 6,
+        "callback": 6,
+        "representative": 7,
+        "agent": 4,
+        "operator": 6,
+        "live person": 8,
+        "human": 4
+      }
     },
     {
       "id": "are_you_human",
       "label": "Are you a real person?",
       "desc": "Is this a real person or an AI/bot.",
       "text": "I'm an AI assistant. Blake can follow up personally: send your details through the free mockup form or email hello@wolffapps.com.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "chips": ["contact"],
-      "keywords": { "are you a real person": 12, "are you real": 12, "are you human": 12, "are you a human": 12, "are you a person": 12, "are you a bot": 12, "are you a robot": 12, "are you ai": 12, "are you an ai": 12, "is this a bot": 12, "is this ai": 10, "is this a real person": 12, "am i talking to": 8, "chatgpt": 8, "who are you": 8, "who am i talking to": 10, "am i chatting with": 8, "robot": 5 }
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "chips": [
+        "contact"
+      ],
+      "keywords": {
+        "are you a real person": 12,
+        "are you real": 12,
+        "are you human": 12,
+        "are you a human": 12,
+        "are you a person": 12,
+        "are you a bot": 12,
+        "are you a robot": 12,
+        "are you ai": 12,
+        "are you an ai": 12,
+        "is this a bot": 12,
+        "is this ai": 10,
+        "is this a real person": 12,
+        "am i talking to": 8,
+        "chatgpt": 8,
+        "who are you": 8,
+        "who am i talking to": 10,
+        "am i chatting with": 8,
+        "robot": 5
+      }
     },
     {
       "id": "privacy",
       "label": "Privacy",
       "desc": "Privacy: what happens to this chat, is it stored.",
       "text": "Chats here aren't stored, and this assistant doesn't collect personal info. Please don't share anything sensitive in the chat.",
-      "chips": ["contact"],
-      "keywords": { "privacy": 7, "private": 6, "stored": 7, "store my": 6, "save my": 5, "saved": 5, "data": 5, "recorded": 6, "record": 4, "personal info": 7, "personal information": 7, "tracking": 5, "track me": 6, "cookies": 6, "who sees": 6, "who reads": 6, "this chat": 4, "my chat": 5, "conversation": 3, "logged": 6, "logs": 4 }
+      "chips": [
+        "contact"
+      ],
+      "keywords": {
+        "privacy": 7,
+        "private": 6,
+        "stored": 7,
+        "store my": 6,
+        "save my": 5,
+        "saved": 5,
+        "data": 5,
+        "recorded": 6,
+        "record": 4,
+        "personal info": 7,
+        "personal information": 7,
+        "tracking": 5,
+        "track me": 6,
+        "cookies": 6,
+        "who sees": 6,
+        "who reads": 6,
+        "this chat": 4,
+        "my chat": 5,
+        "conversation": 3,
+        "logged": 6,
+        "logs": 4
+      }
     },
     {
       "id": "thanks",
       "label": "Thanks",
       "desc": "Visitor says thanks.",
       "text": "You're welcome. Anything else I can help with?",
-      "chips": ["free_mockup", "pricing_overview"],
-      "keywords": { "thank": 6, "thanks": 6, "thank you": 7, "thx": 6, "ty": 4, "appreciate": 6, "appreciated": 6, "helpful": 4, "great": 3, "awesome": 3, "perfect": 3, "cool": 3, "got it": 4, "ok": 2, "okay": 2 }
+      "chips": [
+        "free_mockup",
+        "pricing_overview"
+      ],
+      "keywords": {
+        "thank": 6,
+        "thanks": 6,
+        "thank you": 7,
+        "thx": 6,
+        "ty": 4,
+        "appreciate": 6,
+        "appreciated": 6,
+        "helpful": 4,
+        "great": 3,
+        "awesome": 3,
+        "perfect": 3,
+        "cool": 3,
+        "got it": 4,
+        "ok": 2,
+        "okay": 2
+      }
     },
     {
       "id": "bye",
       "label": "Bye",
       "desc": "Visitor says goodbye.",
       "text": "Thanks for stopping by. If you'd like to see your new homepage, the free mockup form is right here on this page.",
-      "link": { "href": "#mockup", "label": "Open the free mockup form" },
-      "keywords": { "bye": 6, "goodbye": 7, "good bye": 7, "see you": 5, "see ya": 5, "cya": 6, "talk later": 6, "thats all": 6, "im done": 5, "have a good": 5, "good night": 5 }
+      "link": {
+        "href": "#mockup",
+        "label": "Open the free mockup form"
+      },
+      "keywords": {
+        "bye": 6,
+        "goodbye": 7,
+        "good bye": 7,
+        "see you": 5,
+        "see ya": 5,
+        "cya": 6,
+        "talk later": 6,
+        "thats all": 6,
+        "im done": 5,
+        "have a good": 5,
+        "good night": 5
+      }
     },
     {
       "id": "greeting",
       "label": "Hi",
       "desc": "Greeting such as hi or hello.",
       "text": "Hi there. Ask me about website packages, care plans, AI helpers, apps or the free homepage mockup.",
-      "chips": ["free_mockup", "pricing_overview", "ai_overview", "apps", "contact"],
-      "keywords": { "hi": 3, "hello": 3, "hey": 3, "hiya": 3, "howdy": 3, "greetings": 3, "good morning": 3, "good afternoon": 3, "good evening": 3, "yo": 3, "sup": 3, "whats up": 3 }
+      "chips": [
+        "free_mockup",
+        "pricing_overview",
+        "ai_overview",
+        "apps",
+        "contact"
+      ],
+      "keywords": {
+        "hi": 3,
+        "hello": 3,
+        "hey": 3,
+        "hiya": 3,
+        "howdy": 3,
+        "greetings": 3,
+        "good morning": 3,
+        "good afternoon": 3,
+        "good evening": 3,
+        "yo": 3,
+        "sup": 3,
+        "whats up": 3
+      }
     }
   ]
 }
