@@ -187,7 +187,7 @@
       "id": "ai_textback_setup",
       "label": "Text-back setup",
       "desc": "Missed-Call Text-Back setup time, carrier (10DLC) approval, what the client must provide (legal name, EIN), text limits.",
-      "text": "Text-back setup takes about 2 weeks, because carrier (10DLC) approval takes 1–3 weeks. You'll need your legal business name and EIN. Texting up to 500 a month is included, then $0.03 per text.",
+      "text": "Text-back setup takes 2–3 weeks, mostly waiting on carrier (10DLC) approval. You'll need your legal business name and EIN. Texting up to 500 a month is included, then $0.03 per text.",
       "link": { "href": "#ai", "label": "See AI services" },
       "chips": ["ai_textback", "ai_bundle", "contact"],
       "keywords": { "set up text back": 12, "setup text back": 12, "text back setup": 12, "text back set up": 12, "how long to set up": 10, "how long does text back take": 12, "how long for text back": 12, "10dlc": 10, "carrier": 7, "carrier approval": 10, "carrier registration": 10, "ein": 9, "legal business name": 10, "legal name": 8, "registration": 6, "approval": 5 }
