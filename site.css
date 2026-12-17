@@ -298,6 +298,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ai-card { background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: var(--r-md); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
 .ai-card h3 { font: 600 20px/1.2 var(--f-display); color: var(--on-dark); }
 .ai-card p { color: var(--on-dark-muted); font-size: 15.5px; }
+.ai-card .ai-note { font-size: 14px; line-height: 1.45; color: var(--on-dark); }
 .ai-card .ai-price { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--dark-line); color: var(--on-dark-muted); font-size: 15px; }
 .ai-price strong { font: 600 24px/1 var(--f-display); color: var(--on-dark); margin-right: 4px; }
 .ai-price span { display: block; margin-top: 4px; color: var(--accent); font-weight: 700; }
